@@ -1,11 +1,6 @@
 <template>
   <!-- TODO: Add icon loading skeleton -->
-  <transition
-    name="base-icon"
-    v-if="animateOnChange"
-    :mode="transitionMode"
-    appear
-  >
+  <transition name="base-icon" v-if="animateOnChange" :mode="transitionMode" appear>
     <component class="base-icon" :is="icon" />
   </transition>
   <component v-else class="base-icon" :is="icon" />
@@ -33,11 +28,11 @@
     },
     transitionMode: {
       type: String,
+      default: 'out-in',
     },
   });
 
-  const getFallbackIconType = () =>
-    props.styleType === 'filled' ? 'outlined' : 'filled';
+  const getFallbackIconType = () => (props.styleType === 'filled' ? 'outlined' : 'filled');
 
   const icon = computed(() => {
     const iconName = props.iconName;
@@ -48,17 +43,11 @@
       loader: async () => {
         let module;
         try {
-          module = await import(
-            `../../../assets/icons/${type}/${iconName}.icon.vue`
-          );
+          module = await import(`../../../assets/icons/${type}/${iconName}.icon.vue`);
         } catch (error) {
           const fallbackIconType = getFallbackIconType();
-          console.warn(
-            `using fallback icon style ("${iconName}" icon) -> [${fallbackIconType}]`
-          );
-          module = await import(
-            `../../../assets/icons/${fallbackIconType}/${iconName}.icon.vue`
-          );
+          console.warn(`using fallback icon style ("${iconName}" icon) -> [${fallbackIconType}]`);
+          module = await import(`../../../assets/icons/${fallbackIconType}/${iconName}.icon.vue`);
         }
         return module;
       },

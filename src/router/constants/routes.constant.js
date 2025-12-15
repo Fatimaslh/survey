@@ -1,9 +1,20 @@
 export const PRESENTATION_ROUTE = Object.freeze({
-  name: 'presentation',
-  path: '/presentation',
-  component: () => import('@/views/presentation/presentation-view.vue'),
+  name: 'survey',
+  path: '/survey',
+  component: () => import('@/views/survey/survey.view.vue'),
   meta: {
-    title: 'Presentation | Boilerplate',
+    title: 'Survey | Surfey',
+    // TODO: it's better to include name in layout property
+    layout: 'panel',
+    layoutConfig: {
+      title: 'Survey',
+      actions: [
+        {
+          iconName: 'light-bulb',
+          name: 'tip',
+        },
+      ],
+    },
   },
 });
 
@@ -12,7 +23,7 @@ export const PLAYGROUND_ROUTE = Object.freeze({
   path: '/playground',
   component: () => import('@/views/playground/playground-view.vue'),
   meta: {
-    title: 'Playground | Boilerplate',
+    title: 'Playground | Surfey',
   },
 });
 

@@ -12,7 +12,7 @@
   defineProps({
     transitionName: {
       type: String,
-      default: 'scale-fade',
+      default: 'fade-blur',
     },
     routeKey: {
       type: String,

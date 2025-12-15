@@ -58,7 +58,7 @@
 <style lang="scss" scoped>
   .icon-button {
     $icon-button: &;
-    $size: 40px;
+    $size: var(--icon-button-size, 40px);
 
     position: relative;
     @include flex($justify: center, $align: center);
@@ -102,10 +102,7 @@
         background-color: var(--palette-secondary-container);
         color: var(--palette-on-secondary-container);
 
-        @include state-layer(
-          var(--palette-on-secondary-container),
-          $events: true
-        );
+        @include state-layer(var(--palette-on-secondary-container), $events: true);
       }
     }
 

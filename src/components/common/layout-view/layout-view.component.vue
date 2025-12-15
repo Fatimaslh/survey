@@ -12,20 +12,18 @@
 
   const route = useRoute();
   const routeLayoutName = ref('default');
-  const layoutTransition = ref('scale-fade');
+  const layoutTransition = ref('fade-blur');
 
   const onRouteChange = () => {
     const { layout, transition } = route.meta;
 
     routeLayoutName.value = layout ?? 'default';
-    layoutTransition.value = transition ?? 'scale-fade';
+    layoutTransition.value = transition ?? 'fade-blur';
   };
   watch(() => route.meta.layout, onRouteChange);
 
   const layout = computed(() => {
     const layoutName = routeLayoutName.value;
-    return defineAsyncComponent(() =>
-      import(`../../../layouts/${layoutName}.layout.vue`)
-    );
+    return defineAsyncComponent(() => import(`../../../layouts/${layoutName}.layout.vue`));
   });
 </script>
