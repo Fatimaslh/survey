@@ -1,0 +1,8 @@
+@use './toast-manager.scss' as *;
+@use './dialog.scss' as *;
+@use './skeleton.scss' as *;
+
+$components: (
+  toast-manager: $toast-manager,
+  skeleton: $skeleton,
+);
