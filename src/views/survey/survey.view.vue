@@ -1,7 +1,6 @@
 <template>
   <div class="survey">
-    <h1>Survey View Here</h1>
-
+    <survey-introduction class="survey__intro" />
     <div class="survey__actions">
       <transition name="scale-x" appear>
         <survey-actions v-if="actionsVisibility" @action="takeAction" />
@@ -16,6 +15,7 @@
   import useEventBus from '@/composable/use-event-bus.composable.js';
 
   import SurveyActions from '@/components/view/survey/actions.component.vue';
+  import SurveyIntroduction from '@/components/view/survey/introduction.component.vue';
 
   const eventBus = useEventBus();
 
@@ -28,13 +28,12 @@
     });
   };
 
-  const showTip = () => {
-    console.log('tip');
+  const toggleTheme = () => {
     actionsVisibility.value = !actionsVisibility.value;
   };
 
   const actions = {
-    tip: showTip,
+    toggleTheme: toggleTheme,
     scrollToTop,
   };
 
@@ -47,7 +46,10 @@
 
 <style lang="scss" scoped>
   .survey {
-    padding: space(12) 0;
+    &__intro {
+      margin-top: space(6);
+      height: calc(100dvh - 122px);
+    }
 
     &__actions {
       position: fixed;
