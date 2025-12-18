@@ -41,9 +41,16 @@
     border-radius: $radius-6x;
     backdrop-filter: blur(8px);
     padding: space(2) space(7);
-    background-color: rgba(255, 255, 255, 0.6);
     @include flex($align: center, $justify: space-between);
     gap: space(4);
+
+    @at-root [data-theme='light'] & {
+      background-color: rgba(255, 255, 255, 0.5);
+    }
+
+    @at-root [data-theme='dark'] & {
+      background-color: rgba(0, 0, 0, 0.25);
+    }
 
     &__title {
       @include typography(title-large);
