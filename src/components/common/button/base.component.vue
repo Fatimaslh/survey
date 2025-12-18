@@ -31,13 +31,7 @@
       type: String,
       default: 'elevated',
       validator(value) {
-        return [
-          'elevated',
-          'filled',
-          'filled-tonal',
-          'outlined',
-          'text',
-        ].includes(value);
+        return ['elevated', 'filled', 'filled-tonal', 'outlined', 'text'].includes(value);
       },
     },
     leadingIcon: String,
@@ -64,10 +58,7 @@
   }));
 
   const textVariantPaddings = computed(() => {
-    if (
-      (props.leadingIcon && props.trailingIcon) ||
-      (!props.leadingIcon && !props.trailingIcon)
-    ) {
+    if ((props.leadingIcon && props.trailingIcon) || (!props.leadingIcon && !props.trailingIcon)) {
       return { leading: '12px', trailing: '12px' };
     }
 
@@ -92,8 +83,8 @@
   .button {
     position: relative;
     border-radius: $pill;
-    height: 40px;
-    --base-icon-size: 1.125rem;
+    height: var(--base-button-height, 40px);
+    --base-icon-size: var(--base-button-icon-size, 1.125rem);
     @include typography(label-large);
     color: var(--base-button-color);
     cursor: pointer;
@@ -190,10 +181,7 @@
         transition-property: box-shadow;
       }
 
-      @include state-layer(
-        var(--palette-on-secondary-container),
-        $events: true
-      );
+      @include state-layer(var(--palette-on-secondary-container), $events: true);
 
       &:hover {
         @include elevation($level: 1);
