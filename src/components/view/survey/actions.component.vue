@@ -2,7 +2,9 @@
   <div class="actions">
     <div class="actions__nav">
       <icon-button icon-name="arrow-up" variant="filled-tonal" />
-      <base-button variant="text" trailing-icon="arrow-down">Next</base-button>
+      <base-button variant="text" trailing-icon="arrow-down" trailing-icon-style-type="outlined">
+        Next
+      </base-button>
     </div>
     <icon-button
       icon-name="scroll-to-top"
@@ -30,9 +32,16 @@
       @include flex($align: center);
       gap: space(1);
       backdrop-filter: blur(8px);
-      background-color: rgba(255, 255, 255, 0.7);
       padding: space(1);
       border-radius: $pill;
+
+      @at-root [data-theme='light'] & {
+        background-color: rgba(255, 255, 255, 0.6);
+      }
+
+      @at-root [data-theme='dark'] & {
+        background-color: rgba(0, 0, 0, 0.3);
+      }
     }
 
     &__scroll-to {
