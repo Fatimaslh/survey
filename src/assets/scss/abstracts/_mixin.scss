@@ -55,9 +55,9 @@
   @if ($level == 0) {
     box-shadow: none;
   } @else {
-    $umbra: rgba($base-color, 0.2);
-    $penumbra: rgba($base-color, 0.14);
-    $ambient: rgba($base-color, 0.12);
+    $umbra: rgba($base-color, 0.05);
+    $penumbra: rgba($base-color, 0.07);
+    $ambient: rgba($base-color, 0.06);
 
     box-shadow: map.get($light-elevation-umbra-map, $level) $umbra,
       map.get($light-elevation-penumbra-map, $level) $penumbra,
@@ -119,4 +119,37 @@
       background-color: $active-color;
     }
   }
+}
+
+@mixin text-effect(
+  $duration: 2000ms,
+  $colors: (
+    #ffc9c9,
+    #ffb8a9,
+    #ffb280,
+    #b5e8f5,
+    #c5b4f2,
+    #e0b4f2,
+    #f2b4e0,
+  )
+) {
+  @keyframes move-gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 100% 50%;
+    }
+  }
+
+  $color-string: join($colors, null, comma);
+
+  background: linear-gradient(90deg, #{$color-string});
+  background-size: 250% 100%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: move-gradient $duration ease-in-out infinite alternate;
 }

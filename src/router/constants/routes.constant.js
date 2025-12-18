@@ -10,8 +10,8 @@ export const PRESENTATION_ROUTE = Object.freeze({
       title: 'Survey',
       actions: [
         {
-          iconName: 'light-bulb',
-          name: 'tip',
+          iconName: 'routine',
+          name: 'toggleTheme',
         },
       ],
     },

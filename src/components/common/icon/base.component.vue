@@ -19,7 +19,7 @@
       type: String,
       default: 'filled',
       validator(type) {
-        return ['filled', 'outlined'].includes(type);
+        return ['filled', 'outlined', 'emoji'].includes(type);
       },
     },
     animateOnChange: {

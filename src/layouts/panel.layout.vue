@@ -22,15 +22,16 @@
 <style lang="scss" scoped>
   .panel-layout {
     @include flex($dir: column, $align: stretch);
-    padding-top: space(4);
+    padding-top: space(6);
 
     &__header {
       align-self: center;
       width: 100%;
       max-width: 720px;
       position: sticky;
-      top: space(4);
+      top: space(6);
       height: 74px;
+      z-index: 99;
     }
   }
 </style>
