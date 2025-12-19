@@ -11,7 +11,9 @@
         :style-type="leadingIconStyleType"
         transition-mode="out-in"
       />
-      <slot />
+      <slot>
+        {{ labelText }}
+      </slot>
       <base-icon
         class="button__trailing-icon"
         v-if="trailingIcon"
@@ -50,6 +52,7 @@
       type: Boolean,
       default: false,
     },
+    labelText: String,
   });
 
   const paddings = computed(() => ({

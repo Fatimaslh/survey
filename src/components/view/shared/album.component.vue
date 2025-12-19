@@ -1,6 +1,12 @@
 <template>
   <div class="album">
-    <div v-for="item in albumItems" :key="item.id" class="album__item" :style="item.style">
+    <div
+      v-for="(item, index) in albumItems"
+      :key="item.id"
+      class="album__item"
+      :style="item.style"
+      :class="{ album__item_static: middleIndex === index }"
+    >
       <base-image alt="album-photo" :src="item.src" />
     </div>
   </div>
@@ -35,7 +41,7 @@
     const { scale, rotate, translateX } = BASE_TRANSFORMS;
 
     if (middleIndex.value === index) {
-      return 'z-index: 1; position: relative';
+      return '';
     }
 
     const changeFactor = index > middleIndex.value ? -1 : 1;
@@ -45,7 +51,7 @@
     const rotateStyle = `rotate(${rotate * fromMiddle * -changeFactor}deg)`;
     const translateStyle = `translateX(${translateX * fromMiddle * -changeFactor}%)`;
 
-    const style = `transform: ${scaleStyle} ${rotateStyle} ${translateStyle}; z-index: ${-fromMiddle}; position: absolute`;
+    const style = `transform: ${scaleStyle} ${rotateStyle} ${translateStyle}; z-index: ${-fromMiddle}; position: absolute; opacity: 1; filter: none`;
 
     return style;
   };
@@ -70,14 +76,26 @@
 
     &__item {
       border: 4px solid var(--palette-surface-container-lowest);
-      border-radius: $radius-3x;
+      border-radius: $radius-8x;
       overflow: hidden;
       @include elevation(6);
-      width: 100%;
-      max-width: 176px;
+      width: 176px;
       height: 176px;
-      transition: transform 450ms ease-out;
+      transition: {
+        property: transform, opacity, filter;
+        duration: 600ms;
+        timing-function: ease-out;
+      }
       transform-origin: center;
+      opacity: 0;
+      filter: blur(12px);
+
+      &_static {
+        z-index: 1;
+        position: relative;
+        opacity: 1;
+        filter: none;
+      }
     }
   }
 </style>

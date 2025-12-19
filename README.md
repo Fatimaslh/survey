@@ -9,8 +9,8 @@ Whether you’re gathering insights for your business, classroom, or community, 
 ## Key Features
 
 - [x] **Multiple answer types:** Yes/No, single choice, multiple choice, ratings, and more
-- [x] **Review answers page:** Quickly see and analyze your answers
-- [x] **Customizable surveys:** Add your own questions, themes, and settings
+- [ ] **Review answers page:** Quickly see and analyze your answers
+- [ ] **Customizable surveys:** Add your own questions, themes, and settings
 - [x] **Mobile-friendly design:** Take surveys or gather responses on any device
 - [x] **Secure and private:** Protect user data while collecting honest opinions
 - [x] **Intuitive interface:** Smooth, playful, and easy to navigate

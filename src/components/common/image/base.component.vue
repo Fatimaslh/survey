@@ -14,7 +14,12 @@
         />
       </div>
     </transition>
-    <base-icon v-if="hasError" class="image__error-icon" :icon-name="errorIcon" :variant="errorIconVariant" />
+    <base-icon
+      v-if="hasError"
+      class="image__error-icon"
+      :icon-name="errorIcon"
+      :style-type="errorIconVariant"
+    />
   </div>
 </template>
 
@@ -38,7 +43,7 @@
     },
     errorIcon: {
       type: String,
-      default: 'hide-image',
+      default: 'broken-image',
     },
     loadingIcon: String,
     loadingIconVariant: {
@@ -47,7 +52,7 @@
     },
     errorIconVariant: {
       type: String,
-      default: 'outline',
+      default: 'outlined',
     },
   });
 
@@ -64,6 +69,14 @@
     hasError.value = true;
     emit('error');
   };
+
+  // watch(
+  //   () => props.src,
+  //   () => {
+  //     isLoading.value = true;
+  //     hasError.value = !props.src;
+  //   },
+  // );
 
   const imageVisibility = computed(() => props.src && !isLoading.value);
 
