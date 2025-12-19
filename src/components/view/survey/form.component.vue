@@ -13,6 +13,9 @@
         <div class="content__question" :key="currentQuestionIndex">
           <p class="content__title">{{ selectedQuestion.question }}</p>
           <p class="content__tip" v-show="selectedQuestion.tip">{{ selectedQuestion.tip }}</p>
+          <div class="content__answer" v-if="selectedQuestion.answerForm">
+            <survey-answer v-bind="selectedQuestion.answerForm" v-model="answers[selectedQuestion.id]" />
+          </div>
         </div>
       </transition>
       <div class="content__actions">
@@ -28,6 +31,8 @@
   import { computed, ref } from 'vue';
   import { clamp } from '@/utils/math.util.js';
 
+  import SurveyAnswer from '@/components/view/survey/answer.component.vue';
+
   const props = defineProps({
     questions: {
       type: Array,
@@ -35,6 +40,15 @@
       // TODO: add validator
     },
   });
+
+  const answers = ref({});
+
+  (function setDefaultAnswers() {
+    answers.value = props.questions.reduce((defaultAnswers, question) => {
+      defaultAnswers[question.id] = question.answerForm?.default;
+      return defaultAnswers;
+    }, {});
+  })();
 
   const currentQuestionIndex = ref(0);
   const selectedQuestion = computed(() => props.questions[currentQuestionIndex.value]);
@@ -73,7 +87,7 @@
         variant: 'filled',
         labelText: 'Next',
         trailingIcon: 'arrow-forward',
-        disabled: isLastQuestion.value,
+        disabled: isLastQuestion.value || !answers.value[selectedQuestion.value.id],
         onClick() {
           StepController.next();
         },
@@ -124,6 +138,8 @@
 
     &__question {
       flex-grow: 1;
+      overflow: hidden;
+      @include flex($dir: column, $align: stretch);
     }
 
     &__title {
@@ -136,6 +152,14 @@
       @include typography(label-medium);
       color: var(--palette-on-surface-variant);
       margin-top: space(2);
+    }
+
+    &__answer {
+      margin-top: space(8);
+      padding-top: space(1);
+      overflow: hidden auto;
+      @extend %hide-scrollbar;
+      height: 100%;
     }
 
     &__actions {

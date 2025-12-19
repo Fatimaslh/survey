@@ -1,0 +1,13 @@
+@use '../abstracts/shape' as *;
+
+%stop-indicator {
+  $size: 4px;
+  content: '';
+  position: absolute;
+  width: $size;
+  height: $size;
+  background-color: var(--palette-primary);
+  border-radius: $circle;
+  top: -10px;
+  transition: opacity 0.15s ease-out;
+}
