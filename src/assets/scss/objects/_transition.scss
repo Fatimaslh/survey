@@ -87,3 +87,24 @@
 .fade-enter-from {
   opacity: 0;
 }
+
+// slide-fade-vert
+
+.slide-fade-vert-leave-active,
+.slide-fade-vert-enter-active {
+  transition: {
+    property: opacity, transform;
+    duration: 100ms;
+    timing-function: ease-out;
+  }
+}
+
+.slide-fade-vert-leave-to {
+  opacity: 0;
+  transform: translateY(25%);
+}
+
+.slide-fade-vert-enter-from {
+  opacity: 0;
+  transform: translateY(-25%);
+}
