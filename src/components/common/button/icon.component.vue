@@ -149,7 +149,7 @@
     &__icon {
       position: relative;
       z-index: 1;
-      --base-icon-size: 1.5rem;
+      --base-icon-size: var(--icon-button-icon-size, 1.5rem);
     }
   }
 </style>
