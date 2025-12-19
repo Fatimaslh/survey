@@ -152,11 +152,6 @@
         config: {},
       },
     },
-    {
-      id: 'short-uuid-5',
-      question: "Ok, that's it 👋🏻 Hope to see you soon again.",
-      tip: 'Say yes and get the magical offer waiting to you!',
-    },
   ];
 
   const visibleSectionName = ref('introduction');
@@ -178,6 +173,9 @@
       bindings: {
         questions,
         class: 'survey__form',
+        'onAction:submit': () => {
+          setVisibleSectionByName('introduction');
+        },
       },
     },
   }));

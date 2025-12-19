@@ -8,9 +8,16 @@
       </div>
     </collapsible-container>
     <div class="form__content content">
-      <linear-stepper class="content__stepper" :steps="5" :current-step="currentQuestionIndex + 1" />
+      <linear-stepper
+        class="content__stepper"
+        :steps="questions.length + 1"
+        :current-step="currentQuestionIndex + 1"
+      />
       <transition name="fade-blur" mode="out-in">
-        <div class="content__question" :key="currentQuestionIndex">
+        <div v-if="isCongratsStep" class="content__congrats-wrapper">
+          <survey-congrats />
+        </div>
+        <div v-else class="content__question" :key="currentQuestionIndex">
           <p class="content__title">{{ selectedQuestion.question }}</p>
           <p class="content__tip" v-show="selectedQuestion.tip">{{ selectedQuestion.tip }}</p>
           <div class="content__answer" v-if="selectedQuestion.answerForm">
@@ -28,10 +35,13 @@
 </template>
 
 <script setup>
+  // TODO: make congratulation page optional
+
   import { computed, ref } from 'vue';
   import { clamp } from '@/utils/math.util.js';
 
   import SurveyAnswer from '@/components/view/survey/answer.component.vue';
+  import SurveyCongrats from '@/components/view/survey/congrats.component.vue';
 
   const props = defineProps({
     questions: {
@@ -40,6 +50,8 @@
       // TODO: add validator
     },
   });
+
+  const emit = defineEmits(['action:submit']);
 
   const answers = ref({});
 
@@ -51,12 +63,12 @@
   })();
 
   const currentQuestionIndex = ref(0);
-  const selectedQuestion = computed(() => props.questions[currentQuestionIndex.value]);
-  const isLastQuestion = computed(() => currentQuestionIndex.value === props.questions.length - 1);
+  const selectedQuestion = computed(() => props.questions[currentQuestionIndex.value] ?? {});
+  const isCongratsStep = computed(() => currentQuestionIndex.value === props.questions.length);
 
   const StepController = {
     toStep(stepIndex) {
-      currentQuestionIndex.value = clamp(stepIndex, { max: props.questions.length - 1 });
+      currentQuestionIndex.value = clamp(stepIndex, { max: props.questions.length });
     },
     next() {
       this.toStep(currentQuestionIndex.value + 1);
@@ -85,10 +97,13 @@
       component: 'base-button',
       bindings: {
         variant: 'filled',
-        labelText: 'Next',
-        trailingIcon: 'arrow-forward',
-        disabled: isLastQuestion.value || !answers.value[selectedQuestion.value.id],
+        labelText: isCongratsStep.value ? 'Submit Answers' : 'Next',
+        trailingIcon: isCongratsStep.value ? 'check' : 'arrow-forward',
+        disabled: !isCongratsStep.value && !answers.value[selectedQuestion.value.id],
         onClick() {
+          if (isCongratsStep.value) {
+            return emit('action:submit');
+          }
           StepController.next();
         },
       },
@@ -134,6 +149,12 @@
     &__stepper {
       padding: 0 space(3);
       flex-shrink: 0;
+    }
+
+    &__congrats-wrapper {
+      height: 100%;
+      padding: space(6);
+      @include flex($align: center, $justify: center);
     }
 
     &__question {
