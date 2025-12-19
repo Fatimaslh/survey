@@ -53,7 +53,6 @@
         default: 0,
         config: {
           step: 4,
-          // length from _.step
           labels: ['Too Much!', '5 Mins', '10 Mins', '15 Mins'],
         },
       },
@@ -94,7 +93,52 @@
       tip: 'Say yes and get the magical offer waiting to you!',
       answerForm: {
         type: 'multipleChoice',
-        config: {},
+        config: {
+          options: [
+            {
+              value: 'beautiful',
+              label: 'Beautiful',
+              leadingIcon: 'sun',
+              leadingIconStyleType: 'filled',
+            },
+            {
+              value: 'private',
+              label: 'Private',
+              leadingIcon: 'sun',
+              leadingIconStyleType: 'filled',
+            },
+            {
+              value: 'superFast',
+              label: 'Super Fast',
+              leadingIcon: 'sun',
+              leadingIconStyleType: 'filled',
+            },
+            {
+              value: 'customizable',
+              label: 'Highly Customizable',
+              leadingIcon: 'sun',
+              leadingIconStyleType: 'filled',
+            },
+            {
+              value: 'easy',
+              label: 'Easy To Use',
+              leadingIcon: 'sun',
+              leadingIconStyleType: 'filled',
+            },
+            {
+              value: 'openSource',
+              label: 'Open Source',
+              leadingIcon: 'sun',
+              leadingIconStyleType: 'filled',
+            },
+            {
+              value: 'free',
+              label: 'Free For Ever',
+              leadingIcon: 'sun',
+              leadingIconStyleType: 'filled',
+            },
+          ],
+        },
       },
     },
     {
@@ -110,7 +154,7 @@
     },
     {
       id: 'short-uuid-5',
-      question: "Hi 👋🏻 Are you enjoying surfey and it's beautiful waves through the way?",
+      question: "Ok, that's it 👋🏻 Hope to see you soon again.",
       tip: 'Say yes and get the magical offer waiting to you!',
     },
   ];
