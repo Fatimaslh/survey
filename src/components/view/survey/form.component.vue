@@ -156,6 +156,7 @@
 
     &__answer {
       margin-top: space(8);
+      padding-top: space(1);
       overflow: hidden auto;
       @extend %hide-scrollbar;
       height: 100%;
