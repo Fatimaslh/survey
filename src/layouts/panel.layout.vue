@@ -31,7 +31,7 @@
       position: sticky;
       top: space(6);
       height: 74px;
-      z-index: 99;
+      z-index: $panel-header;
     }
   }
 </style>
