@@ -46,8 +46,17 @@
       id: 'short-uuid-1',
       thumbnail:
         'https://img.freepik.com/premium-psd/business-man-illustration_1150-58987.jpg?semt=ais_hybrid&w=740&q=80',
-      question: "Hi 👋🏻 Are you enjoying surfey and it's beautiful waves through the way?",
-      tip: 'Say yes and get the magical offer waiting to you!',
+      question: 'Hi 👋🏻 How long do you think will take you to answer all 5 questions?',
+      tip: "Let's be realistic, it wont take that long!",
+      answerForm: {
+        type: 'slider',
+        default: 0,
+        config: {
+          step: 4,
+          // length from _.step
+          labels: ['Too Much!', '5 Mins', '10 Mins', '15 Mins'],
+        },
+      },
     },
     {
       id: 'short-uuid-2',
@@ -55,6 +64,27 @@
         'https://cdn.dribbble.com/userupload/16128284/file/original-93e82699eb59f1701ca101c01b2b1925.jpg?resize=752x&vertical=center',
       question: "Hi 👋🏻 Are you enjoying surfey and it's beautiful waves through the way?",
       tip: 'Say yes and get the magical offer waiting to you!',
+      answerForm: {
+        type: 'singleChoice',
+        default: '',
+        config: {
+          options: [
+            {
+              label: 'Sorry but this is the only time',
+              value: 'once',
+              disabled: true,
+            },
+            {
+              label: 'I will use surfey every day from now on!',
+              value: 'everyday',
+            },
+            {
+              label: 'Sorry but this is the only time',
+              value: 'once1',
+            },
+          ],
+        },
+      },
     },
     {
       id: 'short-uuid-3',
@@ -62,6 +92,10 @@
         'https://img.freepik.com/premium-psd/business-man-illustration_1150-58987.jpg?semt=ais_hybrid&w=740&q=80',
       question: "Hi 👋🏻 Are you enjoying surfey and it's beautiful waves through the way?",
       tip: 'Say yes and get the magical offer waiting to you!',
+      answerForm: {
+        type: 'multipleChoice',
+        config: {},
+      },
     },
     {
       id: 'short-uuid-4',
@@ -69,6 +103,10 @@
         'https://cdn.dribbble.com/userupload/12310761/file/original-39adf0dc94c05651cd9be8c1e9257141.png?resize=1600x1200',
       question: "Hi 👋🏻 Are you enjoying surfey and it's beautiful waves through the way?",
       tip: 'Say yes and get the magical offer waiting to you!',
+      answerForm: {
+        type: 'rating',
+        config: {},
+      },
     },
     {
       id: 'short-uuid-5',
