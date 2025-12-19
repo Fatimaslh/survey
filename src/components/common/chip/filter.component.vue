@@ -2,20 +2,13 @@
   <div :class="filterChipClasses">
     <div class="filter-chip__content">
       <div v-if="leadingIconName" class="filter-chip__leading-icon">
-        <base-icon
-          transition-mode="out-in"
-          :icon-name="leadingIconName"
-          :style-type="leadingIconStyle"
-        />
+        <base-icon transition-mode="out-in" :icon-name="leadingIconName" :style-type="leadingIconStyle" />
       </div>
       <span class="filter-chip__lbl">
         {{ labelText }}
       </span>
       <div v-if="trailingIcon" class="filter-chip__trailing-icon">
-        <base-icon
-          :icon-name="trailingIcon"
-          :style-type="trailingIconStyleType"
-        />
+        <base-icon :icon-name="trailingIcon" :style-type="trailingIconStyleType" />
       </div>
     </div>
   </div>
@@ -54,9 +47,7 @@
     },
   });
 
-  const leadingIconStyle = computed(() =>
-    props.isSelected ? 'filled' : props.leadingIconStyleType
-  );
+  const leadingIconStyle = computed(() => (props.isSelected ? 'filled' : props.leadingIconStyleType));
 
   const filterChipClasses = computed(() => {
     const classes = {
@@ -72,9 +63,7 @@
     return classes;
   });
 
-  const leadingIconName = computed(() =>
-    props.isSelected ? 'check' : props.leadingIcon
-  );
+  const leadingIconName = computed(() => (props.isSelected ? 'check' : props.leadingIcon));
 </script>
 
 <style lang="scss" scoped>
@@ -124,7 +113,6 @@
       @include elevation($level: 1);
       background-color: var(--palette-surface-container-low);
 
-      //NOTE: Could use :not(:active), as a result, could omit the "&:active"
       &:hover {
         @include elevation($level: 2);
       }
