@@ -1,23 +1,8 @@
 import { computed, ref } from 'vue';
 import { defineStore } from 'pinia';
 
-export const SUPPORTED_THEMES = Object.freeze({
-  auto: {
-    name: 'auto',
-    label: 'Auto',
-    iconName: 'routine',
-  },
-  light: {
-    name: 'light',
-    label: 'Light',
-    iconName: 'sun',
-  },
-  dark: {
-    name: 'dark',
-    label: 'Dark',
-    iconName: 'cloudy-moon',
-  },
-});
+import { SUPPORTED_THEMES } from '@/constants/appearance.constant';
+
 const SUPPORTED_THEMES_LIST = Object.values(SUPPORTED_THEMES);
 
 const useAppearanceStore = defineStore(
@@ -54,10 +39,12 @@ const useAppearanceStore = defineStore(
     });
 
     const _saveTheme = () => {
-      // TODO: update on server user preferences - call the service
+      // TODO: update on server user preferences - call the service [Future]
     };
 
     const initialize = () => {
+      console.log('Initialize');
+
       if (!themeName.value) {
         _themeName.value = 'auto';
       }
@@ -70,6 +57,7 @@ const useAppearanceStore = defineStore(
       themeName,
       systemThemeMode,
       initialize,
+      SUPPORTED_THEMES,
     };
   },
   {
@@ -78,5 +66,10 @@ const useAppearanceStore = defineStore(
     },
   },
 );
+
+// TODO: find a more global place so every store can have
+// special initialize method to get called automatically
+const appearanceStore = useAppearanceStore();
+appearanceStore.initialize();
 
 export default useAppearanceStore;
