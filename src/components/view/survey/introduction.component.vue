@@ -48,7 +48,7 @@
 
 <style lang="scss" scoped>
   .intro {
-    padding: space(4) 0 0;
+    padding-top: space(10);
     @include flex($dir: column, $align: center);
 
     &__tip {
