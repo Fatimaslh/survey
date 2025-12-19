@@ -1,3 +1,11 @@
+* {
+  transition: {
+    property: color, background-color;
+    duration: 150ms;
+    timing-function: ease-out;
+  }
+}
+
 body {
   min-height: 100dvh;
   overflow: hidden auto;
