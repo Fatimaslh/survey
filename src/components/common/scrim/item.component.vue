@@ -168,6 +168,7 @@
     top: 0;
     left: 0;
     z-index: $scrim;
+    backdrop-filter: blur(4px);
   }
 
   .scrim-item {

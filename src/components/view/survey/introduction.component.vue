@@ -3,6 +3,7 @@
     <div class="intro__tip tip">
       <base-icon class="tip__thumb" icon-name="wave" style-type="emoji" />
       <p class="tip__label">Surf the Ocean of Opinions</p>
+      <div class="tip__border"></div>
     </div>
     <div class="intro__title-wrapper">
       <span class="intro__title">Start Your</span>
@@ -48,7 +49,7 @@
 
 <style lang="scss" scoped>
   .intro {
-    padding-top: space(10);
+    padding-top: space(2);
     @include flex($dir: column, $align: center);
 
     &__tip {
@@ -68,7 +69,7 @@
 
       &_emphasize {
         padding: 0 space(4);
-        @include text-effect;
+        color: var(--palette-primary);
       }
     }
 
@@ -113,9 +114,28 @@
     @include typography(body-medium);
     @include flex($align: center);
     gap: space(2);
-    border: 1px solid var(--palette-outline);
+    background-color: var(--palette-surface-container-lowest);
     padding: space(3) space(4);
     border-radius: $pill;
+    position: relative;
+    overflow: hidden;
+
+    &__border {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 2px solid transparent;
+      border-radius: $pill;
+      background: linear-gradient(-45deg, #9795f0 0%, #fbc8d4 100%) border-box;
+      mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    &__label {
+      @include text-effect;
+    }
 
     &__thumb {
       flex-shrink: 0;

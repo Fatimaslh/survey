@@ -5,6 +5,9 @@
         <component :is="selectedSection.component" v-bind="selectedSection.bindings ?? {}" />
       </transition>
     </div>
+    <basic-dialog v-model="themePickerVisibility" v-bind="themeDialogProps">
+      <theme-picker class="survey__theme-picker" />
+    </basic-dialog>
   </div>
 </template>
 
@@ -15,15 +18,18 @@
 
   import SurveyIntroduction from '@/components/view/survey/introduction.component.vue';
   import SurveyForm from '@/components/view/survey/form.component.vue';
+  import ThemePicker from '@/components/view/shared/theme-picker.component.vue';
 
   const eventBus = useEventBus();
 
-  const toggleTheme = () => {
-    console.log('Change theme');
+  const themePickerVisibility = ref(false);
+
+  const showThemePicker = () => {
+    themePickerVisibility.value = true;
   };
 
   const actions = {
-    toggleTheme: toggleTheme,
+    toggleTheme: showThemePicker,
   };
 
   const takeAction = (actionName) => {
@@ -95,6 +101,14 @@
   }));
 
   const selectedSection = computed(() => sections.value[visibleSectionName.value]);
+
+  // Theme dialog
+
+  const themeDialogProps = Object.freeze({
+    iconName: 'routine',
+    headlineText: 'Pick a Theme',
+    supportingText: 'Select your desire theme from below theme mode options 🎨',
+  });
 </script>
 
 <style lang="scss" scoped>
@@ -105,6 +119,10 @@
       height: calc(100dvh - 122px);
       width: 100%;
       @include flex($justify: center, $align: center);
+    }
+
+    &__theme-picker {
+      padding: space(8) space(6) space(3);
     }
   }
 </style>

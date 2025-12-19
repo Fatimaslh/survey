@@ -18,19 +18,16 @@ export const PRESENTATION_ROUTE = Object.freeze({
   },
 });
 
-export const PLAYGROUND_ROUTE = Object.freeze({
-  name: 'playground',
-  path: '/playground',
-  component: () => import('@/views/playground/playground-view.vue'),
-  meta: {
-    title: 'Playground | Surfey',
-  },
-});
-
 export const ROOT_ROUTE = Object.freeze({
   name: 'root',
   path: '/',
-  redirect: { name: 'presentation' },
+  redirect: { name: 'survey' },
 });
 
-export default { PRESENTATION_ROUTE, PLAYGROUND_ROUTE, ROOT_ROUTE };
+export const NOT_FOUND_ROUTE = Object.freeze({
+  path: '/:pathMatch(.*)*',
+  name: 'NotFound',
+  redirect: { name: 'survey' },
+});
+
+export default { PRESENTATION_ROUTE, ROOT_ROUTE, NOT_FOUND_ROUTE };

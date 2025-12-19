@@ -101,6 +101,7 @@
       overflow: hidden;
       height: 240px;
       background-color: var(--palette-surface-container-high);
+      user-select: none;
     }
 
     &__content {
@@ -143,7 +144,7 @@
       margin-top: space(6);
       align-self: flex-end;
       @include flex($align: center, $justify: flex-end);
-      gap: space(1);
+      gap: space(2);
     }
   }
 
