@@ -43,8 +43,6 @@ const useAppearanceStore = defineStore(
     };
 
     const initialize = () => {
-      console.log('Initialize');
-
       if (!themeName.value) {
         _themeName.value = 'auto';
       }
