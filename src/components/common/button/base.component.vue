@@ -129,7 +129,7 @@
       @include flex($align: center, $justify: center);
       gap: space(2);
       @include transition {
-        transition-property: opacity, visibility;
+        transition-property: opacity, visibility, background-color;
       }
 
       &_hide {
@@ -145,7 +145,7 @@
       color: var(--palette-primary);
       @include elevation($level: 1);
       @include transition(standard-accelerate) {
-        transition-property: box-shadow;
+        transition-property: box-shadow, background-color;
       }
 
       @include state-layer(var(--palette-primary), $events: true);
@@ -163,7 +163,7 @@
       background-color: var(--palette-primary);
       --base-button-color: var(--palette-on-primary);
       @include transition(standard-accelerate) {
-        transition-property: box-shadow;
+        transition-property: box-shadow, background-color;
       }
 
       @include state-layer(var(--palette-on-primary), $events: true);
@@ -181,7 +181,7 @@
       background-color: var(--palette-secondary-container);
       --base-button-color: var(--palette-on-secondary-container);
       @include transition(standard-accelerate) {
-        transition-property: box-shadow;
+        transition-property: box-shadow, background-color;
       }
 
       @include state-layer(var(--palette-on-secondary-container), $events: true);
