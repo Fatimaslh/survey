@@ -26,7 +26,7 @@
   const SUPPORTED_TYPES = Object.freeze({
     slider: 'slider-input',
     singleChoice: 'radio-group',
-    multipleChoice: 'chip-group',
+    multipleChoice: 'grouped-filter-chip',
     rating: 'rate-input',
   });
 
