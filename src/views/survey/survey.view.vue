@@ -1,40 +1,29 @@
 <template>
   <div class="survey">
-    <survey-introduction class="survey__intro" />
-    <div class="survey__actions">
-      <transition name="scale-x" appear>
-        <survey-actions v-if="actionsVisibility" @action="takeAction" />
+    <div class="survey__container">
+      <transition name="slide-fade-vert" mode="out-in">
+        <component :is="selectedSection.component" v-bind="selectedSection.bindings ?? {}" />
       </transition>
     </div>
   </div>
 </template>
 
 <script setup>
-  import { ref } from 'vue';
+  import { computed, markRaw, ref } from 'vue';
 
   import useEventBus from '@/composable/use-event-bus.composable.js';
 
-  import SurveyActions from '@/components/view/survey/actions.component.vue';
   import SurveyIntroduction from '@/components/view/survey/introduction.component.vue';
+  import SurveyForm from '@/components/view/survey/form.component.vue';
 
   const eventBus = useEventBus();
 
-  const actionsVisibility = ref(false);
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
-
   const toggleTheme = () => {
-    actionsVisibility.value = !actionsVisibility.value;
+    console.log('Change theme');
   };
 
   const actions = {
     toggleTheme: toggleTheme,
-    scrollToTop,
   };
 
   const takeAction = (actionName) => {
@@ -42,20 +31,80 @@
   };
 
   eventBus.subscribeOn('panelLayout:action', takeAction);
+
+  // Questions
+
+  // TODO: get from external resources
+  const questions = [
+    {
+      id: 'short-uuid-1',
+      thumbnail:
+        'https://img.freepik.com/premium-psd/business-man-illustration_1150-58987.jpg?semt=ais_hybrid&w=740&q=80',
+      question: "Hi 👋🏻 Are you enjoying surfey and it's beautiful waves through the way?",
+      tip: 'Say yes and get the magical offer waiting to you!',
+    },
+    {
+      id: 'short-uuid-2',
+      thumbnail:
+        'https://cdn.dribbble.com/userupload/16128284/file/original-93e82699eb59f1701ca101c01b2b1925.jpg?resize=752x&vertical=center',
+      question: "Hi 👋🏻 Are you enjoying surfey and it's beautiful waves through the way?",
+      tip: 'Say yes and get the magical offer waiting to you!',
+    },
+    {
+      id: 'short-uuid-3',
+      thumbnail:
+        'https://img.freepik.com/premium-psd/business-man-illustration_1150-58987.jpg?semt=ais_hybrid&w=740&q=80',
+      question: "Hi 👋🏻 Are you enjoying surfey and it's beautiful waves through the way?",
+      tip: 'Say yes and get the magical offer waiting to you!',
+    },
+    {
+      id: 'short-uuid-4',
+      thumbnail:
+        'https://cdn.dribbble.com/userupload/12310761/file/original-39adf0dc94c05651cd9be8c1e9257141.png?resize=1600x1200',
+      question: "Hi 👋🏻 Are you enjoying surfey and it's beautiful waves through the way?",
+      tip: 'Say yes and get the magical offer waiting to you!',
+    },
+    {
+      id: 'short-uuid-5',
+      question: "Hi 👋🏻 Are you enjoying surfey and it's beautiful waves through the way?",
+      tip: 'Say yes and get the magical offer waiting to you!',
+    },
+  ];
+
+  const visibleSectionName = ref('introduction');
+  const setVisibleSectionByName = (sectionName) => {
+    visibleSectionName.value = sectionName;
+  };
+
+  const sections = computed(() => ({
+    introduction: {
+      component: markRaw(SurveyIntroduction),
+      bindings: {
+        'onAction:start': () => {
+          setVisibleSectionByName('survey');
+        },
+      },
+    },
+    survey: {
+      component: markRaw(SurveyForm),
+      bindings: {
+        questions,
+        class: 'survey__form',
+      },
+    },
+  }));
+
+  const selectedSection = computed(() => sections.value[visibleSectionName.value]);
 </script>
 
 <style lang="scss" scoped>
   .survey {
-    &__intro {
-      margin-top: space(6);
-      height: calc(100dvh - 122px);
-    }
+    position: relative;
 
-    &__actions {
-      position: fixed;
-      bottom: space(6);
+    &__container {
+      height: calc(100dvh - 122px);
       width: 100%;
-      @include flex($justify: center);
+      @include flex($justify: center, $align: center);
     }
   }
 </style>
