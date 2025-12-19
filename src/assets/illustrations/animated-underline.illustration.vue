@@ -26,7 +26,7 @@
   svg path {
     stroke-dasharray: 150;
     stroke-dashoffset: 150;
-    animation: draw-line 950ms forwards 100ms;
+    animation: draw-line 950ms forwards 400ms;
     animation-timing-function: cubic-bezier(0.6, -0.28, 0.735, 0.045);
   }
 
