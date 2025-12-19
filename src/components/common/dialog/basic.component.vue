@@ -1,12 +1,9 @@
 <template>
-  <scrim-item
-    v-model="modelValue"
-    :auto-position="false"
-    :close-trigger-classes="['wrapper']"
-  >
+  <scrim-item v-model="modelValue" :auto-position="false" :close-trigger-classes="['wrapper']">
     <transition name="dialog">
       <div v-if="modelValue" :class="dialogClasses" :style="$attrs.style">
         <base-icon
+          v-if="iconName"
           :icon-name="iconName"
           :style-type="iconStyleType"
           transition-mode="out-in"
@@ -16,15 +13,14 @@
           {{ headlineText }}
         </h3>
         <p class="dialog__supporting-text">
-          <slot name="supporting-text" />
+          <slot name="supporting-text">
+            {{ supportingText }}
+          </slot>
         </p>
         <div class="dialog__content">
           <slot />
         </div>
-        <div
-          class="dialog__actions"
-          v-if="secondaryActionLabel || primaryActionLabel"
-        >
+        <div class="dialog__actions" v-if="secondaryActionLabel || primaryActionLabel">
           <base-button
             v-if="secondaryActionLabel"
             class="dialog__action-btn"
@@ -36,7 +32,7 @@
           <base-button
             v-if="primaryActionLabel"
             class="dialog__action-btn"
-            variant="text"
+            variant="filled"
             @click="takeAction('primary')"
           >
             {{ primaryActionLabel }}
@@ -77,10 +73,6 @@
   }));
 
   const modelValue = defineModel({ type: Boolean });
-
-  const setModelValue = (value) => {
-    modelValue.value = value;
-  };
 
   const takeAction = (action) => {
     emit(`action`, action);
@@ -137,6 +129,7 @@
       @include typography(body-medium);
       color: var(--palette-on-surface-variant);
       padding: 0 $padding;
+      text-align: center;
     }
 
     &__content {
