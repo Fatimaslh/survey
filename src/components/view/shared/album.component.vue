@@ -89,6 +89,7 @@
       transform-origin: center;
       opacity: 0;
       filter: blur(12px);
+      background-color: var(--palette-surface-container-low);
 
       &_static {
         z-index: 1;
