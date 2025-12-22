@@ -28,7 +28,7 @@
   const profileConfig = {
     title: 'Fatemeh Salehi',
     description: 'fatimaslh',
-    avatar: '/images/avatars/female-1.jpg',
+    avatar: '/images/avatars/female-4.jpg',
   };
 
   const takeAction = (action) => {

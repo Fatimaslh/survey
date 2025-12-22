@@ -44,3 +44,9 @@ npm run build
 ```sh
 npm run lint
 ```
+
+## Credits
+
+3D avatar illustrations by **Unipaws**  
+Source: https://www.figma.com/community/file/1359232203768969718/cute-cozy-3d-avatars-unipaws
+License: CC BY 4.0
