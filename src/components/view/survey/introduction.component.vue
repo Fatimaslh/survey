@@ -14,6 +14,16 @@
       <span class="intro__title">Journey</span>
     </div>
     <introduction-album class="intro__album" :items="albumItems" />
+    <p class="intro__copyright">
+      Avatars by
+      <a
+        class="intro__copyright_link"
+        href="https://www.figma.com/community/file/1359232203768969718/cute-cozy-3d-avatars-unipaws"
+      >
+        Unipaws</a
+      >
+      (CC BY 4.0)
+    </p>
     <p class="intro__desc">
       Surfey is your ultimate ride on the wave of opinions. It makes sharing feedback effortless and fun,
       letting users create and take surveys with ease-turning every question into a smooth journey.
@@ -39,11 +49,11 @@
   defineEmits(['action:start']);
 
   const albumItems = [
-    '/images/avatars/female-2.jpg',
+    '/images/avatars/female-3.png',
     '/images/avatars/female-1.jpg',
-    '/images/avatars/female-6.jpg',
-    '/images/avatars/female-5.jpg',
-    '/images/avatars/female-4.jpg',
+    '/images/avatars/female-2.jpg',
+    '/images/avatars/male-2.png',
+    '/images/avatars/male-1.png',
   ];
 </script>
 
@@ -91,11 +101,22 @@
       margin: space(12) 0 space(24);
     }
 
+    &__copyright {
+      margin: space(8) auto 0;
+      @include typography(label-small);
+      color: var(--palette-on-surface-variant);
+
+      &_link {
+        color: var(--palette-primary);
+        text-decoration: underline;
+      }
+    }
+
     &__desc {
       @include typography(body-large);
       color: var(--palette-on-surface-variant);
-      margin: space(12) auto 0;
       text-align: center;
+      margin: space(4) auto 0;
       max-width: 680px;
       padding: 0 space(4);
     }
