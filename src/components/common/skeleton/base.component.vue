@@ -8,7 +8,6 @@
   const props = defineProps({
     variant: {
       type: String,
-      default: 'pill',
       validator(variant) {
         return ['text', 'pill', 'rect'].includes(variant);
       },
@@ -16,14 +15,6 @@
     fullWidth: {
       type: Boolean,
       default: false,
-    },
-    width: {
-      type: String,
-      default: '24px',
-    },
-    height: {
-      type: String,
-      default: '24px',
     },
     order: {
       type: Number,
@@ -57,8 +48,8 @@
 
 <style lang="scss" scoped>
   .skeleton {
-    width: v-bind('width');
-    height: v-bind('height');
+    width: var(--base-skeleton-width, 24px);
+    height: var(--base-skeleton-height, 24px);
     animation: {
       name: skeleton;
       duration: v-bind('animationSpeed');

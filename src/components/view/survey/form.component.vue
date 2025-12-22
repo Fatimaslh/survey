@@ -1,62 +1,88 @@
 <template>
-  <div class="form">
-    <collapsible-container class="form__thumb-container" :collapsed="!!selectedQuestion.thumbnail">
-      <div class="form__thumb">
-        <transition name="thumbnail" mode="out-in">
-          <base-image :key="selectedQuestion.thumbnail" :src="selectedQuestion.thumbnail" />
-        </transition>
+  <div class="survey-form">
+    <transition name="fade-blur" mode="out-in">
+      <SurveyFormSkeleton v-if="isLoadingQuestions" />
+      <!-- TODO: implement error component -->
+      <div v-else-if="error">
+        <p>Has Error</p>
+        <p>{{ error }}</p>
       </div>
-    </collapsible-container>
-    <div class="form__content content">
-      <linear-stepper class="content__stepper" :steps="5" :current-step="currentQuestionIndex + 1" />
-      <transition name="fade-blur" mode="out-in">
-        <div class="content__question" :key="currentQuestionIndex">
-          <p class="content__title">{{ selectedQuestion.question }}</p>
-          <p class="content__tip" v-show="selectedQuestion.tip">{{ selectedQuestion.tip }}</p>
-          <div class="content__answer" v-if="selectedQuestion.answerForm">
-            <survey-answer v-bind="selectedQuestion.answerForm" v-model="answers[selectedQuestion.id]" />
+      <div v-else class="form">
+        <collapsible-container class="form__thumb-container" :collapsed="!!selectedQuestion.thumbnail">
+          <div class="form__thumb">
+            <transition name="thumbnail" mode="out-in">
+              <base-image :key="selectedQuestion.thumbnail" :src="selectedQuestion.thumbnail" />
+            </transition>
+          </div>
+        </collapsible-container>
+        <div class="form__content content">
+          <linear-stepper
+            class="content__stepper"
+            :steps="questions.length + 1"
+            :current-step="currentQuestionIndex + 1"
+          />
+          <transition name="fade-blur" mode="out-in">
+            <div v-if="isCongratsStep" class="content__congrats-wrapper">
+              <survey-congrats />
+            </div>
+            <div v-else class="content__question" :key="currentQuestionIndex">
+              <p class="content__title">{{ selectedQuestion.question }}</p>
+              <p class="content__tip" v-show="selectedQuestion.tip">{{ selectedQuestion.tip }}</p>
+              <div class="content__answer" v-if="selectedQuestion.answerForm">
+                <survey-answer v-bind="selectedQuestion.answerForm" v-model="answers[selectedQuestion.id]" />
+              </div>
+            </div>
+          </transition>
+          <div class="content__actions">
+            <template v-for="action in actionList" :key="action.name">
+              <component :is="action.component" v-bind="action.bindings" />
+            </template>
           </div>
         </div>
-      </transition>
-      <div class="content__actions">
-        <template v-for="action in actionList" :key="action.name">
-          <component :is="action.component" v-bind="action.bindings" />
-        </template>
       </div>
-    </div>
+    </transition>
   </div>
 </template>
 
 <script setup>
+  // TODO: make congratulation page optional
+
   import { computed, ref } from 'vue';
+
+  import usePromise from '@/composable/use-promise.composable.js';
+  import useSurveyStore from '@/store/survey';
+
   import { clamp } from '@/utils/math.util.js';
 
   import SurveyAnswer from '@/components/view/survey/answer.component.vue';
+  import SurveyFormSkeleton from '@/components/view/survey/form-skeleton.component.vue';
+  import SurveyCongrats from '@/components/view/survey/congrats.component.vue';
 
-  const props = defineProps({
-    questions: {
-      type: Array,
-      required: true,
-      // TODO: add validator
-    },
-  });
+  const emit = defineEmits(['action:submit']);
+
+  const surveyStore = useSurveyStore();
+
+  const { execute: getQuestions, loading: isLoadingQuestions, error } = usePromise(surveyStore.getQuestions);
+  getQuestions();
 
   const answers = ref({});
 
+  const questions = computed(() => surveyStore.questionList);
+
   (function setDefaultAnswers() {
-    answers.value = props.questions.reduce((defaultAnswers, question) => {
+    answers.value = questions.value?.reduce((defaultAnswers, question) => {
       defaultAnswers[question.id] = question.answerForm?.default;
       return defaultAnswers;
     }, {});
   })();
 
   const currentQuestionIndex = ref(0);
-  const selectedQuestion = computed(() => props.questions[currentQuestionIndex.value]);
-  const isLastQuestion = computed(() => currentQuestionIndex.value === props.questions.length - 1);
+  const selectedQuestion = computed(() => questions.value?.[currentQuestionIndex.value] ?? {});
+  const isCongratsStep = computed(() => currentQuestionIndex.value === questions.value?.length);
 
   const StepController = {
     toStep(stepIndex) {
-      currentQuestionIndex.value = clamp(stepIndex, { max: props.questions.length - 1 });
+      currentQuestionIndex.value = clamp(stepIndex, { max: questions.value?.length });
     },
     next() {
       this.toStep(currentQuestionIndex.value + 1);
@@ -85,10 +111,13 @@
       component: 'base-button',
       bindings: {
         variant: 'filled',
-        labelText: 'Next',
-        trailingIcon: 'arrow-forward',
-        disabled: isLastQuestion.value || !answers.value[selectedQuestion.value.id],
+        labelText: isCongratsStep.value ? 'Submit Answers' : 'Next',
+        trailingIcon: isCongratsStep.value ? 'check' : 'arrow-forward',
+        disabled: !isCongratsStep.value && !answers.value[selectedQuestion.value.id],
         onClick() {
+          if (isCongratsStep.value) {
+            return emit('action:submit');
+          }
           StepController.next();
         },
       },
@@ -97,13 +126,15 @@
 </script>
 
 <style lang="scss" scoped>
-  .form {
+  .survey-form {
     border-radius: $radius-8x;
     overflow: hidden;
     width: 100%;
     max-width: 420px;
     margin: space(-8) space(6) 0;
+  }
 
+  .form {
     &__thumb-container {
       --collapsible-container-duration: 250ms;
       bottom: space(-8);
@@ -134,6 +165,12 @@
     &__stepper {
       padding: 0 space(3);
       flex-shrink: 0;
+    }
+
+    &__congrats-wrapper {
+      height: 100%;
+      padding: space(6);
+      @include flex($align: center, $justify: center);
     }
 
     &__question {

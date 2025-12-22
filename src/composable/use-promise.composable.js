@@ -10,7 +10,7 @@ const defaultConfig = {
 
 /**
  * usePromise composable
- * @param {Promise} promise - any function that returns a promise
+ * @param {(...args: any[]) => Promise} promise - any function that returns a promise
  * @param {UsePromiseConfig} config - usePromise options
  * @returns {Object} - {data, error, loading, execute}
  */
@@ -34,7 +34,7 @@ export const usePromise = (promise, { throwOnError } = defaultConfig) => {
       data.value = await promise(...params);
       return data.value;
     } catch (errorDetails) {
-      error.value = errorDetails;
+      error.value = errorDetails || 'unknown';
 
       if (throwOnError) throw errorDetails;
     } finally {
