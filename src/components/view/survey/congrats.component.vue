@@ -2,7 +2,7 @@
   <div class="congrats">
     <base-icon class="congrats__thumb" icon-name="party-celebrate" style-type="emoji" />
     <p class="congrats__title">Congratulations!</p>
-    <p class="congrats__desc"> You Completed your first surfing on the ocean of opinions! </p>
+    <p class="congrats__desc">You’ve just finished your first ride on the ocean of opinions! 🏄‍♂️🌊</p>
   </div>
 </template>
 
