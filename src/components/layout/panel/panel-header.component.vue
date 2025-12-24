@@ -58,6 +58,8 @@
 
     &__actions {
       line-height: 0;
+      @include flex($align: center);
+      gap: space(2);
     }
 
     &__profile {

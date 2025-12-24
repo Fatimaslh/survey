@@ -5,8 +5,12 @@
         <component :is="selectedSection.component" v-bind="selectedSection.bindings ?? {}" />
       </transition>
     </div>
-    <basic-dialog v-model="themePickerVisibility" v-bind="themeDialogProps">
-      <theme-picker class="survey__theme-picker" />
+    <basic-dialog
+      v-bind="visibleDialog?.dialogBindings"
+      :model-value="!!visibleDialogName"
+      @update:model-value="visibleDialogName = ''"
+    >
+      <component v-if="visibleDialog?.component" :is="visibleDialog.component" />
     </basic-dialog>
   </div>
 </template>
@@ -19,17 +23,35 @@
   import SurveyIntroduction from '@/components/view/survey/introduction.component.vue';
   import SurveyForm from '@/components/view/survey/form.component.vue';
   import ThemePicker from '@/components/view/shared/theme-picker.component.vue';
+  import ContactMe from '@/components/view/shared/contact-me.component.vue';
 
   const eventBus = useEventBus();
 
-  const themePickerVisibility = ref(false);
+  const visibleDialogName = ref('');
 
-  const showThemePicker = () => {
-    themePickerVisibility.value = true;
-  };
+  // Dialogs
+  const dialogs = Object.freeze({
+    themePicker: {
+      component: ThemePicker,
+      dialogBindings: {
+        iconName: 'routine',
+        headlineText: 'Pick a Theme',
+        supportingText: 'Select your desire theme from below theme mode options 🎨',
+      },
+    },
+    contactMe: {
+      component: ContactMe,
+      dialogBindings: {
+        hasPadding: false,
+      },
+    },
+  });
+
+  const visibleDialog = computed(() => dialogs[visibleDialogName.value]);
 
   const actions = {
-    toggleTheme: showThemePicker,
+    themePicker: () => (visibleDialogName.value = 'themePicker'),
+    contactMe: () => (visibleDialogName.value = 'contactMe'),
   };
 
   const takeAction = (actionName) => {
@@ -66,14 +88,6 @@
   }));
 
   const selectedSection = computed(() => sections.value[visibleSectionName.value]);
-
-  // Theme dialog
-
-  const themeDialogProps = Object.freeze({
-    iconName: 'routine',
-    headlineText: 'Pick a Theme',
-    supportingText: 'Select your desire theme from below theme mode options 🎨',
-  });
 </script>
 
 <style lang="scss" scoped>
@@ -84,10 +98,6 @@
       height: calc(100dvh - 122px);
       width: 100%;
       @include flex($justify: center, $align: center);
-    }
-
-    &__theme-picker {
-      padding: space(8) space(6) space(3);
     }
   }
 </style>

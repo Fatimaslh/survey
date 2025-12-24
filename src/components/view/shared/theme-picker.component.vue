@@ -34,6 +34,7 @@
   .theme-picker {
     @include flex($align: center);
     gap: space(2);
+    padding: space(8) space(6) space(3);
 
     &__item {
       cursor: pointer;
