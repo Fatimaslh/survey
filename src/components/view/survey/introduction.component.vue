@@ -97,6 +97,16 @@
       }
     }
 
+    @include media-query(medium) {
+      &__title_emphasize {
+        padding: 0 space(2);
+      }
+
+      &__title-underline {
+        bottom: 0;
+      }
+    }
+
     &__album {
       margin: space(12) 0 space(24);
     }
