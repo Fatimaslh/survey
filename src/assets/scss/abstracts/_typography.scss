@@ -1,4 +1,12 @@
 $typography: (
+  medium: (
+    display-medium: (
+      font-size: 1.5rem,
+      font-weight: 500,
+      line-height: 3.25rem,
+      letter-spacing: 0,
+    ),
+  ),
   default: (
     display-large: (
       font-size: 3.56rem,
