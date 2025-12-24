@@ -41,8 +41,8 @@
     border-radius: $radius-6x;
     backdrop-filter: blur(8px);
     padding: space(2) space(7);
-    @include flex($align: center, $justify: space-between);
-    gap: space(4);
+    @include flex($align: center, $justify: space-between, $wrap: wrap);
+    gap: space(2);
 
     @at-root [data-theme='light'] & {
       background-color: rgba(255, 255, 255, 0.5);

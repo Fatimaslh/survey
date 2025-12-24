@@ -1,8 +1,10 @@
 <template>
   <div class="panel-layout">
-    <transition name="scale-x" appear>
-      <panel-header class="panel-layout__header" @action="emitAction" />
-    </transition>
+    <div class="panel-layout__header">
+      <transition name="scale-x" appear>
+        <panel-header @action="emitAction" />
+      </transition>
+    </div>
     <slot />
   </div>
 </template>
@@ -27,11 +29,12 @@
     &__header {
       align-self: center;
       width: 100%;
-      max-width: 720px;
+      max-width: 748px;
       position: sticky;
       top: space(6);
-      height: 74px;
+      min-height: 74px;
       z-index: $panel-header;
+      padding: 0 space(6);
     }
   }
 </style>

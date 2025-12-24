@@ -3,7 +3,7 @@ export const PRESENTATION_ROUTE = Object.freeze({
   path: '/survey',
   component: () => import('@/views/survey/survey.view.vue'),
   meta: {
-    title: 'Survey | Surfey',
+    title: 'Introduction | Surfey',
     // TODO: it's better to include name in layout property
     layout: 'panel',
     layoutConfig: {

@@ -98,5 +98,12 @@
         filter: none;
       }
     }
+
+    @include media-query(medium) {
+      &__item:last-child,
+      &__item:first-child {
+        display: none;
+      }
+    }
   }
 </style>
