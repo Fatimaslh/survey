@@ -11,7 +11,11 @@ export const PRESENTATION_ROUTE = Object.freeze({
       actions: [
         {
           iconName: 'routine',
-          name: 'toggleTheme',
+          name: 'themePicker',
+        },
+        {
+          iconName: 'call',
+          name: 'contactMe',
         },
       ],
     },
