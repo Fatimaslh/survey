@@ -6,20 +6,37 @@ Whether you’re gathering insights for your business, classroom, or community, 
 
 **Ride the wave and let every voice be heard with Surfey.**
 
-## Key Features
+🔗 **[surfey.vercel.app](https://surfey.vercel.app)**
 
-- [x] **Multiple answer types:** Yes/No, single choice, multiple choice, ratings, and more
-- [x] **Review answers page:** Quickly see and analyze your answers
-- [x] **Customizable surveys:** Add your own questions, themes, and settings
-- [x] **Mobile-friendly design:** Take surveys or gather responses on any device
-- [x] **Secure and private:** Protect user data while collecting honest opinions
-- [x] **Intuitive interface:** Smooth, playful, and easy to navigate
+[![Demo](https://img.shields.io/badge/Demo-Visit%20Now-blue?style=for-the-badge)](https://surfey.vercel.app)
 
-### Note
+---
 
--
+### Key Features
 
-## [Github Repository](https://github.com/Fatimaslh/survey)
+✅ **Multiple answer types:** Yes/No, single choice, multiple choice, ratings, and more
+
+✅ **Mobile-friendly design:** Take surveys or gather responses on any device
+
+✅ **Secure and private:** Protect user data while collecting honest opinions
+
+✅ **Intuitive interface:** Smooth, playful, and easy to navigate
+
+---
+
+### Repository
+
+[Github - https://github.com/Fatimaslh/survey](https://github.com/Fatimaslh/survey)
+
+### Contact Creator
+
+👩🏻‍💻 Github | [Fatimaslh](https://github.com/Fatimaslh)
+
+✉️ Mail | [fatemehslh20@gmail.com](mailto:fatemehslh20@gmail.com)
+
+🤝 LinkedIn | [fatemeh-salehii](https://www.linkedin.com/in/fatemeh-salehii)
+
+---
 
 ## Project Setup
 
